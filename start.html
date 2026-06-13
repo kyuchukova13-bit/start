@@ -14,20 +14,16 @@
 <div id="result"></div>
 
 <script>
-let tokens = JSON.parse(localStorage.getItem('edu_tokens')) || [];
-
-// ТЕСТОВ TOKEN (ако още не си го добавила)
-if (!tokens.find(t => t.token === "TEST1")) {
-  tokens.push({
+const tokens = [
+  {
     token: "TEST1",
     allowedUrl: "https://sites.google.com/view/igra-aritmetika-1",
     endDate: "2099-12-31"
-  });
-  localStorage.setItem('edu_tokens', JSON.stringify(tokens));
-}
+  }
+];
 
 function checkToken() {
-  const val = document.getElementById("tokenInput").value;
+  const val = document.getElementById("tokenInput").value.trim();
 
   const tokenData = tokens.find(t => t.token === val);
 
@@ -43,7 +39,6 @@ function checkToken() {
     return;
   }
 
-  // ПУСКА ИГРАТА
   window.location.href = tokenData.allowedUrl;
 }
 </script>
