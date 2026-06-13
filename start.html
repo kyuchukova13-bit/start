@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Вход в играта</title>
+</head>
+<body>
+
+<h2>Въведи код за достъп</h2>
+
+<input id="tokenInput" placeholder="TOKEN">
+<button onclick="checkToken()">Вход</button>
+
+<div id="result"></div>
+
+<script>
+let tokens = JSON.parse(localStorage.getItem('edu_tokens')) || [];
+
+// ТЕСТОВ TOKEN (ако още не си го добавила)
+if (!tokens.find(t => t.token === "TEST1")) {
+  tokens.push({
+    token: "TEST1",
+    allowedUrl: "https://sites.google.com/view/igra-aritmetika-1",
+    endDate: "2099-12-31"
+  });
+  localStorage.setItem('edu_tokens', JSON.stringify(tokens));
+}
+
+function checkToken() {
+  const val = document.getElementById("tokenInput").value;
+
+  const tokenData = tokens.find(t => t.token === val);
+
+  if (!tokenData) {
+    document.getElementById("result").innerHTML = "❌ Невалиден код";
+    return;
+  }
+
+  const today = new Date().toISOString().split("T")[0];
+
+  if (today > tokenData.endDate) {
+    document.getElementById("result").innerHTML = "⛔ Кодът е изтекъл";
+    return;
+  }
+
+  // ПУСКА ИГРАТА
+  window.location.href = tokenData.allowedUrl;
+}
+</script>
+
+</body>
+</html>
